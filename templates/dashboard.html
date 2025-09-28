@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - BITM Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="dashboard">
+    <h2>Welcome, {{ student.name }}</h2>
+    <p><b>USN:</b> {{ usn }}</p>
+    <p><b>Semester:</b> {{ student.sem }}</p>
+
+    <h3>Subject Details</h3>
+    <table border="1">
+        <tr>
+            <th>Subject Code</th>
+            <th>Absent Classes</th>
+            <th>Total Fine</th>
+        </tr>
+        {% for sub in student.subjects %}
+        <tr>
+            <td>{{ sub.code }}</td>
+            <td>{{ sub.absent }}</td>
+            <td>{{ sub.fine }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+</body>
+</html>
